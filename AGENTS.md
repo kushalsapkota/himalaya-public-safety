@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use TanStack file routes and URL search state for the console workspace tabs; preserve a shareable selected workspace.
+- This request is a UI-only operational prototype: keep synthetic demo data in memory, and clearly distinguish it from connected emergency services.

@@ -1,23 +1,19 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router';
+import { CommandConsole } from '@/components/command-console';
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+export const Route = createFileRoute('/')({
+  validateSearch: (search: Record<string, unknown>): { tab?: string; priority?: string; q?: string } => ({
+    ...(typeof search['tab'] === 'string' ? { tab: search['tab'] } : {}),
+    ...(typeof search['priority'] === 'string' ? { priority: search['priority'] } : {}),
+    ...(typeof search['q'] === 'string' ? { q: search['q'] } : {}),
+  }),
+  head: () => ({ meta: [
+    { title: 'VANI 100 | Nepal Police Command Console' },
+    { name: 'description', content: 'Nepal Police emergency dispatch workspace for incident triage, operator coordination, and operational oversight.' },
+    { property: 'og:title', content: 'VANI 100 | Nepal Police Command Console' },
+    { property: 'og:description', content: 'A unified emergency dispatch and operational oversight workspace for Nepal Police.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
+  component: CommandConsole,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
